@@ -1,0 +1,273 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "b02858168bb2527c937f",
+  "position": {
+    "x": 632,
+    "y": 178,
+    "z": 550,
+    "width": 632,
+    "height": 260,
+    "tabOrder": 550
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SegmentSummary"
+                    }
+                  },
+                  "Property": "Segment"
+                }
+              },
+              "queryRef": "SegmentSummary.Segment",
+              "nativeQueryRef": "Segment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SegmentSummary"
+                    }
+                  },
+                  "Property": "Customers"
+                }
+              },
+              "queryRef": "SegmentSummary.Customers",
+              "nativeQueryRef": "Customers"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SegmentSummary"
+                    }
+                  },
+                  "Property": "Avg_Churn_Prob"
+                }
+              },
+              "queryRef": "SegmentSummary.Avg_Churn_Prob",
+              "nativeQueryRef": "Avg_Churn_Prob"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SegmentSummary"
+                    }
+                  },
+                  "Property": "Actual_Churn_Rate"
+                }
+              },
+              "queryRef": "SegmentSummary.Actual_Churn_Rate",
+              "nativeQueryRef": "Actual_Churn_Rate"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SegmentSummary"
+                    }
+                  },
+                  "Property": "Avg_CLV"
+                }
+              },
+              "queryRef": "SegmentSummary.Avg_CLV",
+              "nativeQueryRef": "Avg_CLV"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SegmentSummary"
+                    }
+                  },
+                  "Property": "Total_Cost"
+                }
+              },
+              "queryRef": "SegmentSummary.Total_Cost",
+              "nativeQueryRef": "Total_Cost"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SegmentSummary"
+                    }
+                  },
+                  "Property": "Total_Expected_Net_Value"
+                }
+              },
+              "queryRef": "SegmentSummary.Total_Expected_Net_Value",
+              "nativeQueryRef": "Total_Expected_Net_Value"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SegmentSummary"
+                    }
+                  },
+                  "Property": "Pct_Justified"
+                }
+              },
+              "queryRef": "SegmentSummary.Pct_Justified",
+              "nativeQueryRef": "Pct_Justified"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2E8F0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segment Summary & Action Economics'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F172A'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

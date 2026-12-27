@@ -1,0 +1,41 @@
+Feature,Feature_Label,LR_Direction_Ref,RF_Importance,Risk_Direction,Importance_Rank,Is_Top_12
+Contract_Month-to-month,Contract: Month-to-month,0.5925,0.15225,Increases Churn,1,True
+tenure,Tenure (Months),-1.5009,0.14905,Reduces Churn,2,True
+TotalCharges,Total Charges,0.8002,0.10012,Increases Churn,3,True
+OnlineSecurity_No,Online Security: No,0.1052,0.0688,Increases Churn,4,True
+InternetService_Fiber optic,Internet: Fiber optic,0.1704,0.06356,Increases Churn,5,True
+MonthlyCharges,Monthly Charges,0.2022,0.06339,Increases Churn,6,True
+PaymentMethod_Electronic check,Payment: Electronic check,0.1989,0.06086,Increases Churn,7,True
+TechSupport_No,Tech Support: No,0.0385,0.05159,Increases Churn,8,True
+Contract_Two year,Contract: Two year,-0.9111,0.04352,Reduces Churn,9,True
+InternetService_DSL,Internet: DSL,-0.4224,0.02447,Reduces Churn,10,True
+OnlineBackup_No,Online Backup: No,0.0199,0.02322,Increases Churn,11,True
+Contract_One year,Contract: One year,-0.1251,0.01756,Reduces Churn,12,True
+DeviceProtection_No,Device Protection: No,-0.1064,0.0166,Reduces Churn,13,False
+OnlineSecurity_Yes,Online Security: Yes,-0.3572,0.01561,Reduces Churn,14,False
+TechSupport_Yes,Tech Support: Yes,-0.2905,0.01124,Reduces Churn,15,False
+PaperlessBilling_Yes,PaperlessBilling (Yes),0.3276,0.01004,Increases Churn,16,False
+OnlineBackup_Yes,Online Backup: Yes,-0.2719,0.00856,Reduces Churn,17,False
+OnlineBackup_No internet service,Online Backup: No internet service,-0.1918,0.00693,Reduces Churn,18,False
+TechSupport_No internet service,Tech Support: No internet service,-0.1918,0.00643,Reduces Churn,19,False
+StreamingMovies_Yes,Streaming Movies: Yes,-0.0497,0.00643,Reduces Churn,20,False
+SeniorCitizen,Senior Citizen,0.2011,0.00626,Increases Churn,21,False
+StreamingTV_No internet service,Streaming TV: No internet service,-0.1918,0.00616,Reduces Churn,22,False
+StreamingMovies_No,Streaming Movies: No,-0.2023,0.0061,Reduces Churn,23,False
+InternetService_No,Internet: No,-0.1918,0.00594,Reduces Churn,24,False
+gender_Male,gender (Male),-0.037,0.00592,Reduces Churn,25,False
+StreamingMovies_No internet service,Streaming Movies: No internet service,-0.1918,0.00582,Reduces Churn,26,False
+OnlineSecurity_No internet service,Online Security: No internet service,-0.1918,0.00578,Reduces Churn,27,False
+MultipleLines_No,Multiple Lines: No,-0.3104,0.00576,Reduces Churn,28,False
+MultipleLines_Yes,Multiple Lines: Yes,-0.119,0.00571,Reduces Churn,29,False
+StreamingTV_Yes,Streaming TV: Yes,-0.0793,0.00562,Reduces Churn,30,False
+Partner_Yes,Partner (Yes),-0.0446,0.00551,Reduces Churn,31,False
+Dependents_Yes,Dependents (Yes),-0.0931,0.00514,Reduces Churn,32,False
+PaymentMethod_Credit card (automatic),Payment: Credit card (automatic),-0.2595,0.00497,Reduces Churn,33,False
+DeviceProtection_No internet service,Device Protection: No internet service,-0.1918,0.0049,Reduces Churn,34,False
+StreamingTV_No,Streaming TV: No,-0.1727,0.00439,Reduces Churn,35,False
+PaymentMethod_Mailed check,Payment: Mailed check,-0.1917,0.00383,Reduces Churn,36,False
+DeviceProtection_Yes,Device Protection: Yes,-0.1456,0.00375,Reduces Churn,37,False
+PaymentMethod_Bank transfer (automatic),Payment: Bank transfer (automatic),-0.1915,0.00353,Reduces Churn,38,False
+PhoneService_Yes,PhoneService (Yes),-0.4294,0.00263,Reduces Churn,39,False
+MultipleLines_No phone service,Multiple Lines: No phone service,-0.0143,0.00205,Reduces Churn,40,False

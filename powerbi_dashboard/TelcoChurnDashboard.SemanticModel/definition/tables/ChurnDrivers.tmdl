@@ -1,0 +1,60 @@
+table ChurnDrivers
+	lineageTag: fe7d8e88-32c3-5283-bb50-f05a249e2665
+
+	column Feature
+		dataType: string
+		lineageTag: b2693495-c685-53f3-b45d-ccfa516c0cbd
+		summarizeBy: none
+		sourceColumn: Feature
+
+	column Feature_Label
+		dataType: string
+		lineageTag: f3b2f510-adc2-573d-b691-2978f3abb370
+		summarizeBy: none
+		sourceColumn: Feature_Label
+		sortByColumn: Importance_Rank
+
+	column LR_Direction_Ref
+		dataType: double
+		formatString: 0.000
+		lineageTag: e115a6f7-d8a7-543e-aa6e-74281e782112
+		summarizeBy: none
+		sourceColumn: LR_Direction_Ref
+
+	column RF_Importance
+		dataType: double
+		formatString: 0.0%
+		lineageTag: ae15ca60-b707-5c2b-a53c-3b5391b60cba
+		summarizeBy: sum
+		sourceColumn: RF_Importance
+
+	column Risk_Direction
+		dataType: string
+		lineageTag: 14b0a8cb-5400-5cba-a90e-abff0858a9c9
+		summarizeBy: none
+		sourceColumn: Risk_Direction
+
+	column Importance_Rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 464f3f1d-e786-5f2d-b684-4873b61d7ef5
+		summarizeBy: none
+		sourceColumn: Importance_Rank
+
+	column Is_Top_12
+		dataType: boolean
+		lineageTag: 76de80f3-cb64-563e-9dae-0ce0a8e2e574
+		summarizeBy: none
+		sourceColumn: Is_Top_12
+
+	partition ChurnDrivers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\churn_drivers.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"Feature", type text}, {"Feature_Label", type text}, {"LR_Direction_Ref", type number}, {"RF_Importance", type number}, {"Risk_Direction", type text}, {"Importance_Rank", Int64.Type}, {"Is_Top_12", type logical}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

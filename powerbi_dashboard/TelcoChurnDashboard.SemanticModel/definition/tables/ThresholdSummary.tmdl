@@ -1,0 +1,124 @@
+table ThresholdSummary
+	lineageTag: 74e46c46-e68b-59b7-a5ee-cf23d86f28bd
+
+	column Model
+		dataType: string
+		lineageTag: 0701fe86-a436-5984-ab0c-2cea1d279a1d
+		summarizeBy: none
+		sourceColumn: Model
+
+	column Threshold
+		dataType: double
+		formatString: 0.00
+		lineageTag: e6d184b4-ca77-5335-a87f-8d88b97d2104
+		summarizeBy: none
+		sourceColumn: Threshold
+
+	column Flagged_Count
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 9461d981-14dd-599d-86d9-07bf634e8a5b
+		summarizeBy: sum
+		sourceColumn: Flagged_Count
+
+	column Flagged_Pct
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 779d5c85-9030-55e7-baff-fef796788f95
+		summarizeBy: none
+		sourceColumn: Flagged_Pct
+
+	column TP
+		dataType: int64
+		formatString: #,##0
+		lineageTag: b72302b0-94ae-53aa-a7d7-bacfd24a4464
+		summarizeBy: sum
+		sourceColumn: TP
+
+	column FP
+		dataType: int64
+		formatString: #,##0
+		lineageTag: f93d5aef-41f2-5a0a-83f8-d0ac1a5c0409
+		summarizeBy: sum
+		sourceColumn: FP
+
+	column TN
+		dataType: int64
+		formatString: #,##0
+		lineageTag: f7e44831-0386-5a5a-8a71-d11808990147
+		summarizeBy: sum
+		sourceColumn: TN
+
+	column FN
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 63ccdf87-d7c2-5f9c-9647-3ed61f482521
+		summarizeBy: sum
+		sourceColumn: FN
+
+	column Outreach_Cost
+		dataType: double
+		formatString: \$#,##0
+		lineageTag: dd18ba82-71db-54cd-b8f7-81b01fd30b7e
+		summarizeBy: sum
+		sourceColumn: Outreach_Cost
+
+	column Expected_Gross_Benefit
+		dataType: double
+		formatString: \$#,##0
+		lineageTag: 3b0bc8a4-755d-5f41-9f26-cb43e9aea121
+		summarizeBy: sum
+		sourceColumn: Expected_Gross_Benefit
+
+	column Expected_Benefit
+		dataType: double
+		formatString: \$#,##0
+		lineageTag: ddb9eb8c-578e-5cfc-acf0-f9d352b6c9d9
+		summarizeBy: sum
+		sourceColumn: Expected_Benefit
+
+	column ROI
+		dataType: double
+		formatString: 0.0%
+		lineageTag: b1084e79-5d3b-5d7b-be5a-13f7d974acb6
+		summarizeBy: none
+		sourceColumn: ROI
+
+	column Precision
+		dataType: double
+		formatString: 0.0%
+		lineageTag: b6fb2ac4-cc30-5e99-ab73-5ff023bc47bb
+		summarizeBy: none
+		sourceColumn: Precision
+
+	column Recall
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 02dc915a-138b-522a-b270-a133e81f770d
+		summarizeBy: none
+		sourceColumn: Recall
+
+	column F1
+		dataType: double
+		formatString: 0.000
+		lineageTag: 5ad57d54-ae97-5513-9a2c-ed7651e79775
+		summarizeBy: none
+		sourceColumn: F1
+
+	column Is_Best_Net_Benefit
+		dataType: boolean
+		lineageTag: 9664f545-4ac6-5a72-abeb-1996e16730ff
+		summarizeBy: none
+		sourceColumn: Is_Best_Net_Benefit
+
+	partition ThresholdSummary = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\threshold_summary.csv"), [Delimiter=",", Columns=16, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"Model", type text}, {"Threshold", type number}, {"Flagged_Count", Int64.Type}, {"Flagged_Pct", type number}, {"TP", Int64.Type}, {"FP", Int64.Type}, {"TN", Int64.Type}, {"FN", Int64.Type}, {"Outreach_Cost", type number}, {"Expected_Gross_Benefit", type number}, {"Expected_Benefit", type number}, {"ROI", type number}, {"Precision", type number}, {"Recall", type number}, {"F1", type number}, {"Is_Best_Net_Benefit", type logical}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

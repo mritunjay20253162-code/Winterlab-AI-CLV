@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "page_overview",
+    "page_models",
+    "page_threshold",
+    "page_clv"
+  ],
+  "activePageName": "page_overview"
+}

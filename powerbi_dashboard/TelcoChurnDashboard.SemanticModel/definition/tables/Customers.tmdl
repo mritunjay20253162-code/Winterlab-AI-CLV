@@ -1,0 +1,164 @@
+table Customers
+	lineageTag: 8e37a778-891b-5984-8cef-2025110e3435
+
+	column CustomerID
+		dataType: string
+		lineageTag: e13d4d4c-11bf-5d52-ad1c-39d71f8cedc4
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+	column Gender
+		dataType: string
+		lineageTag: 058da4c8-652a-5f24-95a1-b304984da330
+		summarizeBy: none
+		sourceColumn: Gender
+
+	column SeniorCitizen
+		dataType: string
+		lineageTag: 1a569fa5-7af5-5161-80ba-7bb14c13c27f
+		summarizeBy: none
+		sourceColumn: SeniorCitizen
+
+	column Partner
+		dataType: string
+		lineageTag: c7152579-d981-5b6e-b07b-45c062609135
+		summarizeBy: none
+		sourceColumn: Partner
+
+	column Dependents
+		dataType: string
+		lineageTag: 41edabbe-7621-5162-be35-5246b5534209
+		summarizeBy: none
+		sourceColumn: Dependents
+
+	column Tenure
+		dataType: int64
+		formatString: 0
+		lineageTag: 2969ebb7-f660-5715-9ec8-8d8815f3b9fb
+		summarizeBy: none
+		sourceColumn: Tenure
+
+	column Tenure_Band
+		dataType: string
+		lineageTag: dd7fbc9b-ce37-5f78-8f62-30b466052557
+		summarizeBy: none
+		sourceColumn: Tenure_Band
+		sortByColumn: Tenure_Band_Order
+
+	column Tenure_Band_Order
+		dataType: int64
+		formatString: 0
+		lineageTag: d1092ed7-c8fa-52f9-bc84-65f91a854e50
+		summarizeBy: none
+		sourceColumn: Tenure_Band_Order
+
+	column PhoneService
+		dataType: string
+		lineageTag: 77fa8d3e-015e-552c-afad-a90ca34cb2b1
+		summarizeBy: none
+		sourceColumn: PhoneService
+
+	column MultipleLines
+		dataType: string
+		lineageTag: 0dbe6aac-6f1e-5e6f-ae64-0ecc84515c4a
+		summarizeBy: none
+		sourceColumn: MultipleLines
+
+	column InternetService
+		dataType: string
+		lineageTag: e7699ac8-5f17-53a9-80c8-1198fae933d5
+		summarizeBy: none
+		sourceColumn: InternetService
+
+	column OnlineSecurity
+		dataType: string
+		lineageTag: 2fbc7209-e7bc-5d7a-8211-9fd7847cb832
+		summarizeBy: none
+		sourceColumn: OnlineSecurity
+
+	column OnlineBackup
+		dataType: string
+		lineageTag: 6771688f-8aba-538e-8d07-369c231d14ca
+		summarizeBy: none
+		sourceColumn: OnlineBackup
+
+	column DeviceProtection
+		dataType: string
+		lineageTag: d23c5bc7-9b0b-5936-a7cf-a538aa115ff5
+		summarizeBy: none
+		sourceColumn: DeviceProtection
+
+	column TechSupport
+		dataType: string
+		lineageTag: 746544b6-8741-5816-80e6-5e3856c90aea
+		summarizeBy: none
+		sourceColumn: TechSupport
+
+	column StreamingTV
+		dataType: string
+		lineageTag: c4228d56-1ec3-5366-bc04-003a53561c35
+		summarizeBy: none
+		sourceColumn: StreamingTV
+
+	column StreamingMovies
+		dataType: string
+		lineageTag: 6bcfbb25-d683-59af-8b20-3992dfd2dada
+		summarizeBy: none
+		sourceColumn: StreamingMovies
+
+	column Contract
+		dataType: string
+		lineageTag: d3a7e107-7e58-57a5-8751-1d849023b8f6
+		summarizeBy: none
+		sourceColumn: Contract
+
+	column PaperlessBilling
+		dataType: string
+		lineageTag: ba287f08-ebe8-5b22-a6cd-b7ff9daa2b2d
+		summarizeBy: none
+		sourceColumn: PaperlessBilling
+
+	column PaymentMethod
+		dataType: string
+		lineageTag: 8c81ee18-4e13-5f37-95b7-4eff2f198faf
+		summarizeBy: none
+		sourceColumn: PaymentMethod
+
+	column MonthlyCharges
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: 18efac2f-28e7-5b92-bf6c-38266cff4aa2
+		summarizeBy: average
+		sourceColumn: MonthlyCharges
+
+	column TotalCharges
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: 65309399-cfcf-5345-bf71-992b6deb1f1b
+		summarizeBy: sum
+		sourceColumn: TotalCharges
+
+	column Churn
+		dataType: string
+		lineageTag: 0894c21d-e00f-5f62-a7e1-c5d38051ef2d
+		summarizeBy: none
+		sourceColumn: Churn
+
+	column Churn_Flag
+		dataType: int64
+		formatString: 0
+		lineageTag: a202e2c5-79e2-5349-8df9-79bd326d0be8
+		summarizeBy: sum
+		sourceColumn: Churn_Flag
+
+	partition Customers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\customers_full.csv"), [Delimiter=",", Columns=24, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"CustomerID", type text}, {"Gender", type text}, {"SeniorCitizen", type text}, {"Partner", type text}, {"Dependents", type text}, {"Tenure", Int64.Type}, {"Tenure_Band", type text}, {"Tenure_Band_Order", Int64.Type}, {"PhoneService", type text}, {"MultipleLines", type text}, {"InternetService", type text}, {"OnlineSecurity", type text}, {"OnlineBackup", type text}, {"DeviceProtection", type text}, {"TechSupport", type text}, {"StreamingTV", type text}, {"StreamingMovies", type text}, {"Contract", type text}, {"PaperlessBilling", type text}, {"PaymentMethod", type text}, {"MonthlyCharges", type number}, {"TotalCharges", type number}, {"Churn", type text}, {"Churn_Flag", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

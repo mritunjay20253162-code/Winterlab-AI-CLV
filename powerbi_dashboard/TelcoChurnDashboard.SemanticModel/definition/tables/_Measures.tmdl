@@ -1,0 +1,176 @@
+table _Measures
+	lineageTag: b6ac8417-6357-5c7f-8e02-7760257e45ff
+
+	measure 'Total Customers' = COUNTROWS(Customers)
+		formatString: #,##0
+		displayFolder: 1. Portfolio KPIs
+		lineageTag: 8945c170-db16-5f22-b51b-ae17af19c40a
+
+	measure 'Churned Customers' = CALCULATE(COUNTROWS(Customers), Customers[Churn] = "Yes")
+		formatString: #,##0
+		displayFolder: 1. Portfolio KPIs
+		lineageTag: 113afdea-afa6-5301-afb7-9ec341577990
+
+	measure 'Retained Customers' = CALCULATE(COUNTROWS(Customers), Customers[Churn] = "No")
+		formatString: #,##0
+		displayFolder: 1. Portfolio KPIs
+		lineageTag: 6c4812e5-b6f1-5e1d-a96d-5504e9f8325b
+
+	measure 'Churn Rate' = DIVIDE([Churned Customers], [Total Customers], 0)
+		formatString: 0.0%
+		displayFolder: 1. Portfolio KPIs
+		lineageTag: 3faf2eda-830f-5c80-85e5-5e31d0a63e55
+
+	measure 'Retention Rate' = 1 - [Churn Rate]
+		formatString: 0.0%
+		displayFolder: 1. Portfolio KPIs
+		lineageTag: ff07b152-db09-57fa-b591-2c869a7ca25b
+
+	measure 'Avg Monthly Charges' = AVERAGE(Customers[MonthlyCharges])
+		formatString: \$#,##0.00
+		displayFolder: 1. Portfolio KPIs
+		lineageTag: 8537604b-2307-5683-86c0-35762e7549e6
+
+	measure 'Total Monthly Revenue' = SUM(Customers[MonthlyCharges])
+		formatString: \$#,##0
+		displayFolder: 1. Portfolio KPIs
+		lineageTag: 8c431f1d-d5f0-56f4-9cb3-670907f9d68f
+
+	measure 'Monthly Revenue at Risk' = CALCULATE(SUM(Customers[MonthlyCharges]), Customers[Churn] = "Yes")
+		formatString: \$#,##0
+		displayFolder: 1. Portfolio KPIs
+		lineageTag: 79c57474-c6fe-5cc8-9921-831670ac7ab4
+
+	measure 'Avg Tenure (Months)' = AVERAGE(Customers[Tenure])
+		formatString: 0.0
+		displayFolder: 1. Portfolio KPIs
+		lineageTag: 84628861-9c40-54b0-9d17-2bbca139d5c1
+
+	measure 'Best Model ROC-AUC' = CALCULATE(MAX(ModelComparison[ROC_AUC]), ModelComparison[Is_Best_Model] = TRUE())
+		formatString: 0.0000
+		displayFolder: 2. Model Metrics
+		lineageTag: 18a71af3-0e39-5d7f-9cf2-0a164da21391
+
+	measure 'Best Model Precision' = CALCULATE(MAX(ModelComparison[Precision]), ModelComparison[Is_Best_Model] = TRUE())
+		formatString: 0.0%
+		displayFolder: 2. Model Metrics
+		lineageTag: 094332fd-e5bd-5764-8c26-c73511c88ecf
+
+	measure 'Best Model Brier' = CALCULATE(MIN(ModelComparison[Brier_Score]), ModelComparison[Is_Best_Model] = TRUE())
+		formatString: 0.0000
+		displayFolder: 2. Model Metrics
+		lineageTag: 76eac929-d2a7-54ea-9a2c-550eeabd13d0
+
+	measure 'ANN ROC-AUC' = CALCULATE(MAX(ModelComparison[ROC_AUC]), ModelComparison[Model] = "ANN")
+		formatString: 0.0000
+		displayFolder: 2. Model Metrics
+		lineageTag: 24a44075-591f-5e18-a1ee-79c9d24de011
+
+	measure 'LR ROC-AUC' = CALCULATE(MAX(ModelComparison[ROC_AUC]), ModelComparison[Model] = "Logistic Regression")
+		formatString: 0.0000
+		displayFolder: 2. Model Metrics
+		lineageTag: ae0b73a4-c300-588f-be3a-d6c7fcb0f524
+
+	measure 'Dummy ROC-AUC' = CALCULATE(MAX(ModelComparison[ROC_AUC]), ModelComparison[Model] = "Dummy")
+		formatString: 0.0000
+		displayFolder: 2. Model Metrics
+		lineageTag: b77977c6-4439-5321-ac92-a227d528028a
+
+	measure 'AUC Lift vs Dummy' = [Best Model ROC-AUC] - [Dummy ROC-AUC]
+		formatString: +0.0000;-0.0000;0.0000
+		displayFolder: 2. Model Metrics
+		lineageTag: 8688ccd4-f453-5055-ae88-8f66500291e0
+
+	measure 'Optimal Threshold' = CALCULATE(MIN(ThresholdSummary[Threshold]), ThresholdSummary[Is_Best_Net_Benefit] = TRUE())
+		formatString: 0.00
+		displayFolder: 3. Threshold Economics
+		lineageTag: 4e14249d-6f1a-577b-9247-7343ceaaa268
+
+	measure 'Best Net Benefit' = CALCULATE(MAX(ThresholdSummary[Expected_Benefit]), ThresholdSummary[Is_Best_Net_Benefit] = TRUE())
+		formatString: \$#,##0
+		displayFolder: 3. Threshold Economics
+		lineageTag: bae24c65-1f5c-566d-84f8-e4e88b35f252
+
+	measure 'Best Threshold Flagged Pct' = CALCULATE(MAX(ThresholdSummary[Flagged_Pct]), ThresholdSummary[Is_Best_Net_Benefit] = TRUE())
+		formatString: 0.0%
+		displayFolder: 3. Threshold Economics
+		lineageTag: 4efc93a4-0609-5909-9ace-5dc71bd54cde
+
+	measure 'Best Threshold ROI' = CALCULATE(MAX(ThresholdSummary[ROI]), ThresholdSummary[Is_Best_Net_Benefit] = TRUE())
+		formatString: 0.0%
+		displayFolder: 3. Threshold Economics
+		lineageTag: 389fc3b4-3af2-58d0-841d-36d74895965a
+
+	measure 'Best Threshold F1' = CALCULATE(MAX(ThresholdSummary[F1]), ThresholdSummary[Is_Best_Net_Benefit] = TRUE())
+		formatString: 0.000
+		displayFolder: 3. Threshold Economics
+		lineageTag: 09177399-aa27-5b18-bc70-68b7ea144f3e
+
+	measure 'Test Customers' = COUNTROWS(ScoredCustomers)
+		formatString: #,##0
+		displayFolder: 4. CLV & Retention
+		lineageTag: 5924b757-5ab0-5b6c-b395-76259d505d89
+
+	measure 'Total 24m CLV' = SUM(ScoredCustomers[CLV_24m])
+		formatString: \$#,##0
+		displayFolder: 4. CLV & Retention
+		lineageTag: 8f988643-ac36-58ab-9c1d-c9087a505254
+
+	measure 'Avg 24m CLV' = AVERAGE(ScoredCustomers[CLV_24m])
+		formatString: \$#,##0
+		displayFolder: 4. CLV & Retention
+		lineageTag: 4ca41891-0a51-5fcf-86c6-48bb9e543088
+
+	measure 'Avg RF Churn Prob' = AVERAGE(ScoredCustomers[Predicted_Prob])
+		formatString: 0.0%
+		displayFolder: 4. CLV & Retention
+		lineageTag: 478f6f2e-a6ee-5db3-9e6b-b22c722ee3de
+
+	measure 'Test Actual Churn Rate' = AVERAGE(ScoredCustomers[Actual_Churn])
+		formatString: 0.0%
+		displayFolder: 4. CLV & Retention
+		lineageTag: 04a9dc3c-92aa-5fab-8289-878770415bb3
+
+	measure 'High-Value High-Risk Customers' = CALCULATE(COUNTROWS(ScoredCustomers), ScoredCustomers[Segment] = "High-Value / High-Risk")
+		formatString: #,##0
+		displayFolder: 4. CLV & Retention
+		lineageTag: de618bdb-02e7-590c-a93b-9ad4471af2e8
+
+	measure 'Total Campaign Cost' = SUM(ScoredCustomers[Intervention_Cost])
+		formatString: \$#,##0
+		displayFolder: 4. CLV & Retention
+		lineageTag: 12f9f7f1-4a92-58e5-b5ae-379820658dd6
+
+	measure 'Total Expected Retained Value' = SUM(ScoredCustomers[Expected_Retained_Value])
+		formatString: \$#,##0
+		displayFolder: 4. CLV & Retention
+		lineageTag: 7f47fc8b-cc52-5a89-abe2-2a82cbe786e8
+
+	measure 'Total Expected Net Value' = SUM(ScoredCustomers[Expected_Net_Value])
+		formatString: \$#,##0
+		displayFolder: 4. CLV & Retention
+		lineageTag: cbe8ca37-3d81-5111-b673-b5444a06583c
+
+	measure 'Campaign ROI' = DIVIDE([Total Expected Net Value], [Total Campaign Cost], 0)
+		formatString: 0.0%
+		displayFolder: 4. CLV & Retention
+		lineageTag: c25668f5-0ad8-5e63-ab0e-bf4261ce4806
+
+	measure 'Pct Economically Justified' = DIVIDE(CALCULATE(COUNTROWS(ScoredCustomers), ScoredCustomers[Economically_Justified] = "Yes"), COUNTROWS(ScoredCustomers), 0)
+		formatString: 0.0%
+		displayFolder: 4. CLV & Retention
+		lineageTag: 76d719dc-dcfd-536c-b1e2-aa19f53b5361
+
+	column Placeholder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 25a23450-f06e-532b-a4d5-2e97abe98d6b
+		summarizeBy: sum
+		sourceColumn: [Value]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("Value", 1)
+
+	annotation PBI_Id = e704a3d75a75525db5369e1bda805452

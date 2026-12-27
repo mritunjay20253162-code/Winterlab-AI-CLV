@@ -1,0 +1,201 @@
+table ScoredCustomers
+	lineageTag: b83a3000-d3c8-5b94-882f-e7b664bf4a7d
+
+	column CustomerID
+		dataType: string
+		lineageTag: cb662dcf-3f69-577f-bc0c-b0d7ddfa5baa
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+	column Gender
+		dataType: string
+		lineageTag: f8328a0b-37fa-5f90-b879-4c8ebe7676b5
+		summarizeBy: none
+		sourceColumn: Gender
+
+	column SeniorCitizen
+		dataType: string
+		lineageTag: fbc86f9d-3156-58b6-b21c-e497292e5401
+		summarizeBy: none
+		sourceColumn: SeniorCitizen
+
+	column Partner
+		dataType: string
+		lineageTag: 2d099260-9197-5f21-b3c5-22bff4899759
+		summarizeBy: none
+		sourceColumn: Partner
+
+	column Dependents
+		dataType: string
+		lineageTag: d0c235cf-ce7e-5961-89b9-87b201c20e84
+		summarizeBy: none
+		sourceColumn: Dependents
+
+	column Tenure
+		dataType: int64
+		formatString: 0
+		lineageTag: 051cd07f-cf0d-5f00-87ac-e8c5a3fa2589
+		summarizeBy: average
+		sourceColumn: Tenure
+
+	column MonthlyCharges
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: 82116f35-eaf8-5e8b-b130-dd9611339eb0
+		summarizeBy: average
+		sourceColumn: MonthlyCharges
+
+	column TotalCharges
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: f8a371f9-644e-5cdd-97ce-4502eaf6351d
+		summarizeBy: sum
+		sourceColumn: TotalCharges
+
+	column Contract
+		dataType: string
+		lineageTag: f4c4e57f-0ccc-5417-9409-e9e9a35e4395
+		summarizeBy: none
+		sourceColumn: Contract
+
+	column InternetService
+		dataType: string
+		lineageTag: 85c87298-f362-5dd6-ba2a-9602e07aaa4e
+		summarizeBy: none
+		sourceColumn: InternetService
+
+	column PaymentMethod
+		dataType: string
+		lineageTag: fa2a5154-a482-5ff1-8dc6-b6a8d3c98b8f
+		summarizeBy: none
+		sourceColumn: PaymentMethod
+
+	column OnlineSecurity
+		dataType: string
+		lineageTag: 4eac1c78-9c2a-5e25-aa96-ae4c3e16d11b
+		summarizeBy: none
+		sourceColumn: OnlineSecurity
+
+	column TechSupport
+		dataType: string
+		lineageTag: 44bc5957-bc92-51f8-9ee3-97b79693d389
+		summarizeBy: none
+		sourceColumn: TechSupport
+
+	column PaperlessBilling
+		dataType: string
+		lineageTag: cf56d4e1-0408-5ebe-9d4b-ea0ea40722b5
+		summarizeBy: none
+		sourceColumn: PaperlessBilling
+
+	column Tenure_Band
+		dataType: string
+		lineageTag: 0b821c22-71d0-5a25-8f28-41e7bedff994
+		summarizeBy: none
+		sourceColumn: Tenure_Band
+
+	column Actual_Churn
+		dataType: int64
+		formatString: 0
+		lineageTag: dd821468-683e-5100-a4f9-3b80a128180f
+		summarizeBy: sum
+		sourceColumn: Actual_Churn
+
+	column Actual_Churn_Label
+		dataType: string
+		lineageTag: 5d6bd934-08c5-5226-b3b4-3cd4e0c59e26
+		summarizeBy: none
+		sourceColumn: Actual_Churn_Label
+
+	column Predicted_Prob
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 474aa61a-90bd-5c99-a960-b8908566d6ea
+		summarizeBy: average
+		sourceColumn: Predicted_Prob
+
+	column Predicted_Prob_LR
+		dataType: double
+		formatString: 0.0%
+		lineageTag: a38543c3-a8ca-58eb-8a2e-a045ab8f4f7c
+		summarizeBy: average
+		sourceColumn: Predicted_Prob_LR
+
+	column CLV_24m
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: c1427c8b-4fe1-5869-9dda-d5ad39b0a8b0
+		summarizeBy: sum
+		sourceColumn: CLV_24m
+
+	column Segment
+		dataType: string
+		lineageTag: 8e53347b-15bd-55f5-a542-510802ebc07e
+		summarizeBy: none
+		sourceColumn: Segment
+		sortByColumn: Segment_Priority
+
+	column Segment_Priority
+		dataType: int64
+		formatString: 0
+		lineageTag: c70aac39-5cb6-592a-8a9e-1cfdeb1e7077
+		summarizeBy: none
+		sourceColumn: Segment_Priority
+
+	column Recommended_Action
+		dataType: string
+		lineageTag: 36f37edc-6269-508b-b0fa-46a55026bff4
+		summarizeBy: none
+		sourceColumn: Recommended_Action
+
+	column Intervention_Cost
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: f9fc6f02-3919-52e2-905f-b7071e03e408
+		summarizeBy: sum
+		sourceColumn: Intervention_Cost
+
+	column Assumed_Save_Rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 36fa364b-dfa6-5593-8bf5-05d5f6aea088
+		summarizeBy: average
+		sourceColumn: Assumed_Save_Rate
+
+	column Expected_Retained_Value
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: 846267ef-1fc5-5ef7-87b2-c00a4db41430
+		summarizeBy: sum
+		sourceColumn: Expected_Retained_Value
+
+	column Expected_Net_Value
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: bb416669-9ef8-50e9-b22b-b12db997c89b
+		summarizeBy: sum
+		sourceColumn: Expected_Net_Value
+
+	column Economically_Justified
+		dataType: string
+		lineageTag: 1a947ea6-bc00-5c28-8158-8c633876a1d9
+		summarizeBy: none
+		sourceColumn: Economically_Justified
+
+	column Risk_Tier
+		dataType: string
+		lineageTag: d829ea5d-a3a8-5907-bb39-934fca754505
+		summarizeBy: none
+		sourceColumn: Risk_Tier
+
+	partition ScoredCustomers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\scored_customers.csv"), [Delimiter=",", Columns=29, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"CustomerID", type text}, {"Gender", type text}, {"SeniorCitizen", type text}, {"Partner", type text}, {"Dependents", type text}, {"Tenure", Int64.Type}, {"MonthlyCharges", type number}, {"TotalCharges", type number}, {"Contract", type text}, {"InternetService", type text}, {"PaymentMethod", type text}, {"OnlineSecurity", type text}, {"TechSupport", type text}, {"PaperlessBilling", type text}, {"Tenure_Band", type text}, {"Actual_Churn", Int64.Type}, {"Actual_Churn_Label", type text}, {"Predicted_Prob", type number}, {"Predicted_Prob_LR", type number}, {"CLV_24m", type number}, {"Segment", type text}, {"Segment_Priority", Int64.Type}, {"Recommended_Action", type text}, {"Intervention_Cost", type number}, {"Assumed_Save_Rate", type number}, {"Expected_Retained_Value", type number}, {"Expected_Net_Value", type number}, {"Economically_Justified", type text}, {"Risk_Tier", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

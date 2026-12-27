@@ -1,0 +1,82 @@
+table ModelComparison
+	lineageTag: bb41dfc6-f638-579b-b2b9-4858ae1ec6f6
+
+	column Model
+		dataType: string
+		lineageTag: 62a6cd77-5495-52ea-8ec9-084e5c93b769
+		summarizeBy: none
+		sourceColumn: Model
+		sortByColumn: Model_Order
+
+	column Model_Order
+		dataType: int64
+		formatString: 0
+		lineageTag: abde04d3-88ef-56ca-8bd1-58db9fa0dde8
+		summarizeBy: none
+		sourceColumn: Model_Order
+
+	column ROC_AUC
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 20cfefd5-7ede-5e01-ab94-681d479efa28
+		summarizeBy: none
+		sourceColumn: ROC_AUC
+
+	column Precision
+		dataType: double
+		formatString: 0.0000
+		lineageTag: fbbba888-e682-5e29-8db5-ca406cf54c53
+		summarizeBy: none
+		sourceColumn: Precision
+
+	column Recall
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 6d51caf4-0d0a-5c9d-901e-3db9936a4082
+		summarizeBy: none
+		sourceColumn: Recall
+
+	column F1_Score
+		dataType: double
+		formatString: 0.0000
+		lineageTag: eeb93d76-e322-59fe-a974-84d8059af14c
+		summarizeBy: none
+		sourceColumn: F1_Score
+
+	column Brier_Score
+		dataType: double
+		formatString: 0.0000
+		lineageTag: ad47d870-96ad-52cb-a718-22ab133386e8
+		summarizeBy: none
+		sourceColumn: Brier_Score
+
+	column Accuracy
+		dataType: double
+		formatString: 0.00%
+		lineageTag: f7b6e8bc-beca-5a4e-910b-9082fb7bd12b
+		summarizeBy: none
+		sourceColumn: Accuracy
+
+	column Is_Best_Model
+		dataType: boolean
+		lineageTag: 21530baf-4b15-5958-ba77-cd269da1988b
+		summarizeBy: none
+		sourceColumn: Is_Best_Model
+
+	column Source
+		dataType: string
+		lineageTag: 1106b100-40ef-5215-829e-1193b4dd906b
+		summarizeBy: none
+		sourceColumn: Source
+
+	partition ModelComparison = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\model_comparison.csv"), [Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"Model", type text}, {"Model_Order", Int64.Type}, {"ROC_AUC", type number}, {"Precision", type number}, {"Recall", type number}, {"F1_Score", type number}, {"Brier_Score", type number}, {"Accuracy", type number}, {"Is_Best_Model", type logical}, {"Source", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

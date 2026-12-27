@@ -1,0 +1,4 @@
+expression DataFolder = "c:\Users\mritu\Desktop\winterlab\powerbi_dashboard\powerbi_data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: e1155a2b-cae1-52ad-a53e-cde6daa3fefc
+
+	annotation PBI_ResultType = Text

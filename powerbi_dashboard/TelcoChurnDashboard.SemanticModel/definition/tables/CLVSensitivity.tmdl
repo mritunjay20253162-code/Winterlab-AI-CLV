@@ -1,0 +1,56 @@
+table CLVSensitivity
+	lineageTag: 534b15dc-740f-5cab-ab8d-6e219691f95e
+
+	column Horizon_Months
+		dataType: string
+		lineageTag: d7c06f32-2cf3-586d-a7f2-fcd836707509
+		summarizeBy: none
+		sourceColumn: Horizon_Months
+		sortByColumn: Horizon_Num
+
+	column Horizon_Num
+		dataType: int64
+		formatString: 0
+		lineageTag: f099cd9d-9089-5e75-80b4-f5c3d4aebd91
+		summarizeBy: none
+		sourceColumn: Horizon_Num
+
+	column Gross_Margin
+		dataType: string
+		lineageTag: 58e26e3b-abec-586f-9d6c-14dd53ae9551
+		summarizeBy: none
+		sourceColumn: Gross_Margin
+		sortByColumn: Gross_Margin_Num
+
+	column Gross_Margin_Num
+		dataType: double
+		formatString: 0%
+		lineageTag: 6450b128-d08b-53c6-b252-af3629bd48d9
+		summarizeBy: none
+		sourceColumn: Gross_Margin_Num
+
+	column Avg_CLV
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: 35b89fd3-326a-5a30-a8ae-59d335a57214
+		summarizeBy: average
+		sourceColumn: Avg_CLV
+
+	column Total_CLV
+		dataType: double
+		formatString: \$#,##0
+		lineageTag: 1d4296ee-9586-56b7-b7d4-539ebef519d0
+		summarizeBy: sum
+		sourceColumn: Total_CLV
+
+	partition CLVSensitivity = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\clv_sensitivity.csv"), [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"Horizon_Months", type text}, {"Horizon_Num", Int64.Type}, {"Gross_Margin", type text}, {"Gross_Margin_Num", type number}, {"Avg_CLV", type number}, {"Total_CLV", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

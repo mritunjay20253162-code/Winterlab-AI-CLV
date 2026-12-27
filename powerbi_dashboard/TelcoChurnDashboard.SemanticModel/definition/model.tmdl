@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+	annotation PBI_QueryOrder = ["DataFolder", "Customers", "ModelComparison", "ROCCurves", "CalibrationCurves", "ThresholdSummary", "ThresholdSummaryAllModels", "ChurnDrivers", "CLVSensitivity", "SegmentSummary", "ScoredCustomers"]
+	annotation __PBI_TimeIntelligenceEnabled = 0
+	annotation PBI_ProTooling = ["DevMode"]
+
+ref table Customers
+ref table ModelComparison
+ref table ROCCurves
+ref table CalibrationCurves
+ref table ThresholdSummary
+ref table ThresholdSummaryAllModels
+ref table ChurnDrivers
+ref table CLVSensitivity
+ref table SegmentSummary
+ref table ScoredCustomers
+ref table _Measures
+
+ref cultureInfo en-US

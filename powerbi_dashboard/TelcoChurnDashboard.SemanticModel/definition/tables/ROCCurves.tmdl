@@ -1,0 +1,41 @@
+table ROCCurves
+	lineageTag: 5771256b-8df0-5c15-8aeb-829099823abd
+
+	column Model
+		dataType: string
+		lineageTag: a831ba91-a9d3-5171-9106-4388008ce6d4
+		summarizeBy: none
+		sourceColumn: Model
+
+	column FPR
+		dataType: double
+		formatString: 0.00
+		lineageTag: 1bbb1361-e011-52e3-a2ef-d0b851c76823
+		summarizeBy: none
+		sourceColumn: FPR
+
+	column TPR
+		dataType: double
+		formatString: 0.00
+		lineageTag: 60993289-427a-5d69-8ccb-bb20187606cb
+		summarizeBy: none
+		sourceColumn: TPR
+
+	column Threshold
+		dataType: double
+		formatString: 0.00
+		lineageTag: 11fbdf57-f017-5883-b4d1-bd293cf15137
+		summarizeBy: none
+		sourceColumn: Threshold
+
+	partition ROCCurves = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\roc_curves.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"Model", type text}, {"FPR", type number}, {"TPR", type number}, {"Threshold", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

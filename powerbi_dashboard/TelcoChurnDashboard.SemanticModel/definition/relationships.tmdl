@@ -1,0 +1,3 @@
+relationship d783f721-af90-52a6-91ed-a19545b20d7a
+	fromColumn: ScoredCustomers.Segment
+	toColumn: SegmentSummary.Segment

@@ -1,0 +1,41 @@
+table CalibrationCurves
+	lineageTag: b5fa6d01-3348-5f0d-8deb-1942460fb67b
+
+	column Model
+		dataType: string
+		lineageTag: 0d7fb4ca-5b28-569e-9ab9-ed96e49d1baa
+		summarizeBy: none
+		sourceColumn: Model
+
+	column Bin
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d88657d-0a33-5211-b76a-26199a8b63dd
+		summarizeBy: none
+		sourceColumn: Bin
+
+	column Mean_Predicted_Prob
+		dataType: double
+		formatString: 0.00
+		lineageTag: f24bf9b0-3142-5de4-88f0-511c42a32a67
+		summarizeBy: none
+		sourceColumn: Mean_Predicted_Prob
+
+	column Actual_Positive_Rate
+		dataType: double
+		formatString: 0.00
+		lineageTag: 63ca1cc8-eefc-5b38-ab60-b57321b24b99
+		summarizeBy: none
+		sourceColumn: Actual_Positive_Rate
+
+	partition CalibrationCurves = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\calibration_curves.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"Model", type text}, {"Bin", Int64.Type}, {"Mean_Predicted_Prob", type number}, {"Actual_Positive_Rate", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

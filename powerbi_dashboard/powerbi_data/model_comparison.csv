@@ -1,0 +1,5 @@
+Model,Model_Order,ROC_AUC,Precision,Recall,F1_Score,Brier_Score,Accuracy,Is_Best_Model,Source
+Random Forest,4,0.8373,0.6903,0.4947,0.5763,0.1371,0.807,True,Reproduced locally (exact RF hyperparams)
+Logistic Regression,3,0.835,0.6699,0.5535,0.6061,0.138,0.8091,False,Reproduced locally (leakage-free scaler)
+ANN,2,0.8274,0.6589,0.5267,0.5854,0.1412,,False,From winterlab.ipynb Cell 28 output (Keras/TF)
+Dummy,1,0.5,0.0,0.0,0.0,0.2654,0.7346,False,Reproduced locally (leakage-free scaler)

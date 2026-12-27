@@ -1,0 +1,5 @@
+Segment,Customers,Avg_Churn_Prob,Actual_Churn_Rate,Avg_CLV,Total_CLV,Total_Cost,Total_Expected_Retained_Value,Total_Expected_Net_Value,Justified_Count,Pct_Justified,Segment_Priority
+High-Value / High-Risk,119,0.518,0.513,620.001,73780.11,4760.0,9493.43,4733.43,119,1.0,1
+Low-Value / High-Risk,228,0.642,0.711,348.179,79384.89,1824.0,5117.0,3293.0,215,0.943,2
+High-Value / Low-Risk,586,0.174,0.145,887.499,520074.42,2930.0,4233.59,1303.59,325,0.555,3
+Low-Value / Low-Risk,476,0.132,0.139,179.235,85316.01,0.0,0.0,0.0,0,0.0,4

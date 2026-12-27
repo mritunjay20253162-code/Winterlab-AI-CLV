@@ -1,0 +1,104 @@
+// ============================================================
+// Telco Customer Churn — Power BI DAX Measures Reference
+// All measures below are already embedded inside _Measures.tmdl
+// ============================================================
+
+// --- 1. Portfolio KPIs ---
+Total Customers = COUNTROWS(Customers)
+// Format: #,##0
+
+Churned Customers = CALCULATE(COUNTROWS(Customers), Customers[Churn] = "Yes")
+// Format: #,##0
+
+Retained Customers = CALCULATE(COUNTROWS(Customers), Customers[Churn] = "No")
+// Format: #,##0
+
+Churn Rate = DIVIDE([Churned Customers], [Total Customers], 0)
+// Format: 0.0%
+
+Retention Rate = 1 - [Churn Rate]
+// Format: 0.0%
+
+Avg Monthly Charges = AVERAGE(Customers[MonthlyCharges])
+// Format: \$#,##0.00
+
+Total Monthly Revenue = SUM(Customers[MonthlyCharges])
+// Format: \$#,##0
+
+Monthly Revenue at Risk = CALCULATE(SUM(Customers[MonthlyCharges]), Customers[Churn] = "Yes")
+// Format: \$#,##0
+
+Avg Tenure (Months) = AVERAGE(Customers[Tenure])
+// Format: 0.0
+
+// --- 2. Model Metrics ---
+Best Model ROC-AUC = CALCULATE(MAX(ModelComparison[ROC_AUC]), ModelComparison[Is_Best_Model] = TRUE())
+// Format: 0.0000
+
+Best Model Precision = CALCULATE(MAX(ModelComparison[Precision]), ModelComparison[Is_Best_Model] = TRUE())
+// Format: 0.0%
+
+Best Model Brier = CALCULATE(MIN(ModelComparison[Brier_Score]), ModelComparison[Is_Best_Model] = TRUE())
+// Format: 0.0000
+
+ANN ROC-AUC = CALCULATE(MAX(ModelComparison[ROC_AUC]), ModelComparison[Model] = "ANN")
+// Format: 0.0000
+
+LR ROC-AUC = CALCULATE(MAX(ModelComparison[ROC_AUC]), ModelComparison[Model] = "Logistic Regression")
+// Format: 0.0000
+
+Dummy ROC-AUC = CALCULATE(MAX(ModelComparison[ROC_AUC]), ModelComparison[Model] = "Dummy")
+// Format: 0.0000
+
+AUC Lift vs Dummy = [Best Model ROC-AUC] - [Dummy ROC-AUC]
+// Format: +0.0000;-0.0000;0.0000
+
+// --- 3. Threshold Economics ---
+Optimal Threshold = CALCULATE(MIN(ThresholdSummary[Threshold]), ThresholdSummary[Is_Best_Net_Benefit] = TRUE())
+// Format: 0.00
+
+Best Net Benefit = CALCULATE(MAX(ThresholdSummary[Expected_Benefit]), ThresholdSummary[Is_Best_Net_Benefit] = TRUE())
+// Format: \$#,##0
+
+Best Threshold Flagged Pct = CALCULATE(MAX(ThresholdSummary[Flagged_Pct]), ThresholdSummary[Is_Best_Net_Benefit] = TRUE())
+// Format: 0.0%
+
+Best Threshold ROI = CALCULATE(MAX(ThresholdSummary[ROI]), ThresholdSummary[Is_Best_Net_Benefit] = TRUE())
+// Format: 0.0%
+
+Best Threshold F1 = CALCULATE(MAX(ThresholdSummary[F1]), ThresholdSummary[Is_Best_Net_Benefit] = TRUE())
+// Format: 0.000
+
+// --- 4. CLV & Retention ---
+Test Customers = COUNTROWS(ScoredCustomers)
+// Format: #,##0
+
+Total 24m CLV = SUM(ScoredCustomers[CLV_24m])
+// Format: \$#,##0
+
+Avg 24m CLV = AVERAGE(ScoredCustomers[CLV_24m])
+// Format: \$#,##0
+
+Avg RF Churn Prob = AVERAGE(ScoredCustomers[Predicted_Prob])
+// Format: 0.0%
+
+Test Actual Churn Rate = AVERAGE(ScoredCustomers[Actual_Churn])
+// Format: 0.0%
+
+High-Value High-Risk Customers = CALCULATE(COUNTROWS(ScoredCustomers), ScoredCustomers[Segment] = "High-Value / High-Risk")
+// Format: #,##0
+
+Total Campaign Cost = SUM(ScoredCustomers[Intervention_Cost])
+// Format: \$#,##0
+
+Total Expected Retained Value = SUM(ScoredCustomers[Expected_Retained_Value])
+// Format: \$#,##0
+
+Total Expected Net Value = SUM(ScoredCustomers[Expected_Net_Value])
+// Format: \$#,##0
+
+Campaign ROI = DIVIDE([Total Expected Net Value], [Total Campaign Cost], 0)
+// Format: 0.0%
+
+Pct Economically Justified = DIVIDE(CALCULATE(COUNTROWS(ScoredCustomers), ScoredCustomers[Economically_Justified] = "Yes"), COUNTROWS(ScoredCustomers), 0)
+// Format: 0.0%
