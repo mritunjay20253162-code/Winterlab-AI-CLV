@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/powerbi_dashboard/dashboard_preview.html"
+    }
+  ]
+}
